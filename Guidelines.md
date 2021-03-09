@@ -39,12 +39,14 @@ public function IsFileReadable(file) {
 - A code block is opened on the same line as it's definition.
 - A code block is ended on a separate.
 - Lengthy conditions should jump to the next line.
+- Prefer php native functions over externally added functions. For instance prefer `rand()` over Faker's `randomNumberBetween()`.
 
 #### Naming Conventions
-- Function and class names use PascalCase.
-- variable names use snake_case.
-- private variable names are prepended with an underscore.
-- `const` variable names use SCREAMING_SNAKE_CASE.
+- Class names use PascalCase.
+- Function names use camelCase.
+- Variable names use snake_case.
+- Private variable names are prepended with an underscore.
+- `const` Variable names use SCREAMING_SNAKE_CASE.
 - Files generated with Artisan get named automatically. Do not change these names after generation.
 - Files have different case types depending on their purpose, be consistent inside folders.
 
