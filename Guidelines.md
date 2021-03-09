@@ -19,7 +19,7 @@
 - `const` variables have to be declared as you would any other variable, do not use `define()`.
 - Prefer condition-level `return` statements over root-level `return` statements. See example below (Pseudo-code):
 ```
-public function IsFileReadable(file) {
+public function isFileReadable(file) {
     if(file.exists()){
         try {
             file.read();
