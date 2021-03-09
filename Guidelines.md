@@ -1,5 +1,44 @@
 # Coding Guidelines
 
+- Indentations should use 4 spaces, not tabs.
+- There should be 1 _empty line_ between function.
+- A function should do only one thing and have a name that describes that action.
+- Functions which could be hard to understand at a first glance should have a comment (** /* ... */ **) above them describing their action.
+- If necessary `.blade.php` files may contain comments (** {{-- ... --}} **) as well.
+- If a variable will not change during runtime it should be marked as `const`.
+- A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
+- Avoid global and static variables.
+- Bool variable names should always be confirming. Correct example: $is_avaiable, incorrect: $is_not_available.
+- `const` variables have to be declared as you would any other variable, do not use `define()`.
+- Prefer condition-level `return` statements over root-level `return` statements. See example below (Pseudo-code):
+```
+public function IsFileReadable(file) {
+    if(file.exists()){
+        try {
+            file.read();
+            return true;
+        }
+        catch(error) {
+            return false;
+        }
+    }
+    else return false;
+}
+```
+- Avoid `return` statements not returning any value.
+- Do not use `continue`.
+- A comma is always followed by a space.
+- Operators are always surrounded by spaces.
+- A code block is opened on the same line as it's definition.
+- A code block is ended on it's own line.
+- Lengthy conditions should jump over to the next line.
+
+#### Naming Conventions
+- Function and class names use PascalCase.
+- variable names use snake_case.
+- `const` variable names use SCREAMING_SNAKE_CASE.
+- Files generated with Artisan get named automatically. Do not change these names after generation.
+- Files have different case types depending on their purpose, be consistent inside folders.
 
 # GitHub Guidelines
 
