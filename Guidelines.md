@@ -6,6 +6,10 @@
 - Functions which could be hard to understand at a first glance should have a comment (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
 - Avoid data manipulation inside `.blade.php` files.
+- For recurring bits of front-end code use [Blade's subviews](https://laravel.com/docs/8.x/blade#including-subviews).
+- Front-end layout should be defined in [Blade's components](https://laravel.com/docs/8.x/blade#building-layouts).
+- Use [Blade's CSRF protection](https://laravel.com/docs/8.x/blade#csrf-field).
+- Avoid rar php inside `.blade.php` files.
 - Do not use html commenting (` <-- ... --> `).
 - If a variable will not change during runtime it should be marked as `const`.
 - A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
