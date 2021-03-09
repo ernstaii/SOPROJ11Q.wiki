@@ -1,3 +1,5 @@
+Note: This file may be subject to change once setup of the DevOps environment is has been completed.
+
 # Coding Guidelines
 
 - Indentations should use 4 spaces, not tabs.
