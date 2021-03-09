@@ -2,16 +2,17 @@
 
 - Indentations should use 4 spaces, not tabs.
 - There should be 1 _empty line_ between functions.
-- A function should do only one thing and have a name that describes that action.
-- Functions which could be hard to understand at a first glance should have a comment (` /* ... */ `) above them describing their action.
+- Functions may only do 1 action and the neme should represent the action accurately.
+- Functions which could be hard to understand at a first glance should include comments (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
+- If possible use Artisan to generate files, instead of making them manually.
 - Avoid data manipulation inside `.blade.php` files.
 - For recurring bits of front-end code use [Blade's subviews](https://laravel.com/docs/8.x/blade#including-subviews).
 - Front-end layout should be defined in [Blade's components](https://laravel.com/docs/8.x/blade#building-layouts).
 - Use [Blade's CSRF protection](https://laravel.com/docs/8.x/blade#csrf-field).
-- Avoid rar php inside `.blade.php` files.
+- Avoid raw php inside `.blade.php` files.
 - Do not use html commenting (` <-- ... --> `).
-- If a variable will not change during runtime it should be marked as `const`.
+- If a variable does not change during execution it should be marked as `const`.
 - A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
 - Avoid `global` and `static` variables.
 - Bool variable names should always be confirming. Correct example: `$is_avaiable`, incorrect: `$is_not_available`.
@@ -36,12 +37,13 @@ public function IsFileReadable(file) {
 - A comma is always followed by a space.
 - Operators are always surrounded by spaces.
 - A code block is opened on the same line as it's definition.
-- A code block is ended on a separate .
-- Lengthy conditions should jump over to the next line.
+- A code block is ended on a separate.
+- Lengthy conditions should jump to the next line.
 
 #### Naming Conventions
 - Function and class names use PascalCase.
 - variable names use snake_case.
+- private variable names are prepended with an underscore.
 - `const` variable names use SCREAMING_SNAKE_CASE.
 - Files generated with Artisan get named automatically. Do not change these names after generation.
 - Files have different case types depending on their purpose, be consistent inside folders.
