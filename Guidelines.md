@@ -5,6 +5,7 @@
 - A function should do only one thing and have a name that describes that action.
 - Functions which could be hard to understand at a first glance should have a comment (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
+- Do not use html commenting (` <-- ... --> `).
 - If a variable will not change during runtime it should be marked as `const`.
 - A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
 - Avoid `global` and `static` variables.
