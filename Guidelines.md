@@ -1,7 +1,7 @@
 # Coding Guidelines
 
 - Indentations should use 4 spaces, not tabs.
-- There should be 1 _empty line_ between function.
+- There should be 1 _empty line_ between functions.
 - A function should do only one thing and have a name that describes that action.
 - Functions which could be hard to understand at a first glance should have a comment (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
