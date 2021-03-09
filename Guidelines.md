@@ -5,13 +5,14 @@
 - Functions may only do 1 action and the neme should represent the action accurately.
 - Functions which could be hard to understand at a first glance should include comments (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
+- Do not use html commenting (` <-- ... --> `).
 - If possible use Artisan to generate files, instead of making them manually.
 - Avoid data manipulation inside `.blade.php` files.
 - For recurring bits of front-end code use [Blade's subviews](https://laravel.com/docs/8.x/blade#including-subviews).
 - Front-end layout should be defined in [Blade's components](https://laravel.com/docs/8.x/blade#building-layouts).
 - Use [Blade's CSRF protection](https://laravel.com/docs/8.x/blade#csrf-field).
 - Avoid raw php inside `.blade.php` files.
-- Do not use html commenting (` <-- ... --> `).
+- Variables containing user input should always be sanitized as soon as possible.
 - If a variable does not change during execution it should be marked as `const`.
 - A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
 - Avoid `global` and `static` variables.
