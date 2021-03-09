@@ -40,6 +40,8 @@ public function isFileReadable(file) {
 - A code block is ended on a separate.
 - Lengthy conditions should jump to the next line.
 - Prefer php native functions over externally added functions. For instance prefer `rand()` over Faker's `randomNumberBetween()`.
+- If something you have started working on is incomplete. Mark it with `//TODO: <short description of what needs doing>`.
+- Code should never contain things such as connection strings, passwords or secrets. Use the `.env` file.
 
 #### Naming Conventions
 - Class names use PascalCase.
@@ -52,22 +54,34 @@ public function isFileReadable(file) {
 
 # GitHub Guidelines
 
-### Branching Rules
+#### Branching Rules
 - For each userstory each user is allowed to make their own branch. The user branch should be directly based on dev and has the following format: `<UserstoryNr>_<User>`.
 - Aside from user branches. Hotfix branches based on dev are also allowed.
 - Main is updated once per sprint. (Every 2 weeks)
 
-### Review Rules
+#### Review Rules
 - 4 reviews are required to merge from dev into main.
 - 2 reviews are required from any branch into dev. (Excluding the code owner's review)
 - Reviews should come with useful feedback. Not just criticism.
 - Use the Code Highlight tool.
 - Merge conflicts should be solved by the merge request's owner.
-- Draft merge requests don't have to be reviewed. If it is a draft be sure to mark it with the WIP label.
+- Draft merge requests don't have to be reviewed. If it is a draft be sure to mark it with the `WIP` label.
 - The merge request owner is responsible for the assigning reviewers.
+- After a merge request has passed reviews, the bound userstory will be checked for completion using the DoD.
 
-### Issue Rules
+#### Merge requests rules
+- Merge requests should describe the changes it will make to the branch it is pushing to.
+- Merge requests may not be passed if they are connected to an open issue.
+- Code within a merge request should be successfully tested with unit tests.
+- Merge requests to `master` should never contain debug code.
+- Never include output files, for instance `.log`.
+
+#### Issue Rules
 - Use the issues for bugs, glitches and thrown errors.
 - An issue should include how to reproduce the issue.
 - An issue should include the expected result and current result.
 - If a pull request solves an issue, connect it to the issue.
+
+# SCRUM Guidelines
+- Userstories should be split up into tasks which could realistically be completed by one person.
+- If you don't have a task assigned to you currently or just finished your last task ask for a new one.
