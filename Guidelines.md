@@ -3,12 +3,12 @@
 - Indentations should use 4 spaces, not tabs.
 - There should be 1 _empty line_ between function.
 - A function should do only one thing and have a name that describes that action.
-- Functions which could be hard to understand at a first glance should have a comment (** /* ... */ **) above them describing their action.
-- If necessary `.blade.php` files may contain comments (** {{-- ... --}} **) as well.
+- Functions which could be hard to understand at a first glance should have a comment (` /* ... */ `) above them describing their action.
+- If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
 - If a variable will not change during runtime it should be marked as `const`.
 - A variable name should always describe it's value. No ambiguous names such as `$a` or `$b`. Simple variable names are only allowed when used as a counter inside of a loop.
-- Avoid global and static variables.
-- Bool variable names should always be confirming. Correct example: $is_avaiable, incorrect: $is_not_available.
+- Avoid `global` and `static` variables.
+- Bool variable names should always be confirming. Correct example: `$is_avaiable`, incorrect: `$is_not_available`.
 - `const` variables have to be declared as you would any other variable, do not use `define()`.
 - Prefer condition-level `return` statements over root-level `return` statements. See example below (Pseudo-code):
 ```
@@ -30,7 +30,7 @@ public function IsFileReadable(file) {
 - A comma is always followed by a space.
 - Operators are always surrounded by spaces.
 - A code block is opened on the same line as it's definition.
-- A code block is ended on it's own line.
+- A code block is ended on a separate .
 - Lengthy conditions should jump over to the next line.
 
 #### Naming Conventions
