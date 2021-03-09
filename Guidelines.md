@@ -63,6 +63,7 @@ public function isFileReadable(file) {
 #### Review Rules
 - 4 reviews are required to merge from dev into main.
 - 2 reviews are required from any branch into dev. (Excluding the code owner's review)
+- Coding guideline violations is a valid reason for rejection.
 - Reviews should come with useful feedback. Not just criticism.
 - Use the Code Highlight tool.
 - Merge conflicts should be solved by the merge request's owner.
