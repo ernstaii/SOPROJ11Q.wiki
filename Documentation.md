@@ -1,6 +1,6 @@
 # API
 ## Description
-The API provides a variety of routes that support both the online Blade-based configuration screens as well as the Xamarin-based cross-platform mobile app. The API is used to send data from the configuration screens to the clients and vice versa. In order to achieve client synchronization, data pushing is used as opposed to data polling. ([Pusher App](https://pusher.com/)) is used to achieve this goal. The API currently does not support any user authentication platforms using tokens.
+The API provides a variety of routes that support both the online Blade-based configuration screens as well as the Xamarin-based cross-platform mobile app. The API is used to send data from the configuration screens to the clients and vice versa. In order to achieve client synchronization, data pushing is used as opposed to data polling. [Pusher App](https://pusher.com/) is used to achieve this goal. The API currently does not support any user authentication platforms using tokens.
 
 ## Details
 * API language: **php (Laravel)**
