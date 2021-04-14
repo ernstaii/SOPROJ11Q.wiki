@@ -15,10 +15,19 @@ The API provides a variety of routes that support both the online Blade-based co
 
 ## Routes
 ### UserController@get
-Description: Changes a game's status to "on-going" (game specified by id).
+Changes a game's status to "on-going" (game specified by id).
 * Parameters: **$id: Game ID**
 * Associated Route: **PUT /game/{id}**
 
+### UserController@update
+Updates the location of a user (user specified by id).
+* Parameters: **$request: Request (PUT form), $user: User ID**
+* Associated Route: **PUT /api/users/{user}**
+
+### UserController@store
+Creates and stores a new user.
+* Parameters: **$request: Request (POST form)**
+* Associated Route: **POST /api/users**
 
 | Method Name                | Description                                        | Parameters        | Associated Route      |
 | -------------------------- | -------------------------------------------------- | ----------------- | --------------------- |
