@@ -1,8 +1,24 @@
-# Intro
+# API
+## Description
+The API provides a variety of routes that support both the online Blade-based configuration screens as well as the Xamarin-based cross-platform mobile app. The API is used to send data from the configuration screens to the clients and vice versa. In order to achieve client synchronization, data pushing is used as opposed to data polling. ([Pusher App](https://pusher.com/)) is used to achieve this goal. The API currently does not support any user authentication platforms using tokens.
 
-## API
+## Details
+* API language: **php (Laravel)**
+* API structure: **REST**
+* Supported HTTP methods: **GET, POST, PUT**
+* Security platforms: **CSRF tokens, TLS support**
+* User authentication platform: **<none>**
+* User authentication definition: **<none>**
+* Supported database engine: **MySQL**
+* Database setup-structure: **Laravel migrations**
+* API configuration screens language: **Blade HTML**
 
-### Configuration
+## Routes
+### UserController@get
+Description: Changes a game's status to "on-going" (game specified by id).
+* Parameters: **$id: Game ID**
+* Associated Route: **PUT /game/{id}**
+
 
 | Method Name                | Description                                        | Parameters        | Associated Route      |
 | -------------------------- | -------------------------------------------------- | ----------------- | --------------------- |
@@ -11,4 +27,4 @@
 | UserController@update      | Updates the specified user's location.             | <ul><li>$request, Request</li><li>$user, User</li></ul>| PUT /api/users/{user} |
 | UserController@store       | Creates and stores a user.                         | <ul><li>$request, Request</li></ul> | POST /api/users       |
 
-### Game
+# Game
