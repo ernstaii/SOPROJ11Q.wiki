@@ -7,8 +7,8 @@ The API provides a variety of routes that support both the online Blade-based co
 * API structure: **REST**
 * Supported HTTP methods: **GET, POST, PUT**
 * Security platforms: **CSRF tokens, TLS support**
-* User authentication platform: **<none>**
-* User authentication definition: **<none>**
+* User authentication platform: **none**
+* User authentication definition: **none**
 * Supported database engine: **MySQL**
 * Database setup-structure: **Laravel migrations**
 * API configuration screens language: **Blade HTML**
