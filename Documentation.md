@@ -74,7 +74,22 @@ Sends a request to the server to create a new game. Redirects the user to the ne
 * Parameters: **$request: Request (POST form)**
 * Associated Route: **POST /createGame**
 
-### ConfigController@createGame
+### ConfigController@removeGame
 Sends a request to the server to remove a game (game specified by id). Redirects the user back to the index page.
 * Parameters: **$id: Game ID**
 * Associated Route: **GET /removeGame/{id}**
+
+### ConfigController@gameScreen
+Returns the configuration screen for a game (game specified by id). If a game has already started, this route will redirect the user to the game's in-game configuration page instead.
+* Parameters: **$id: Game ID**
+* Associated Route: **GET /games/{id}**
+
+### ConfigController@generateKeys
+Sends a request to the server to generate invite keys for a game. This route is not to be called manually, and is instead designed to be called via AJAX.
+* Parameters: **$request: Request (POST form)**
+* Associated Route: **POST /storeKeys**
+
+### GameController@updateGameState
+Sends a request to the server to update a game's status (game specified by id).
+* Parameters: **$request: UpdateGameStateRequest (PUT custom validation form), $id: Game ID**
+* Associated Route: **PUT /games/{id}**
