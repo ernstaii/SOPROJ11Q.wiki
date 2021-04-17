@@ -29,11 +29,10 @@ Creates and stores a new user.
 * Associated Route: **POST /api/users**
 
 ### UserController@getInviteKey 
-Returns one of three options: 
+Returns one of three options regarding invite keys (invite key specified by invite key value): 
 1. The given invite key does not exist
 2. The given invite key is already in use
 3. The given invite key is available for use
-(key specified by invite key value).
 * Parameters: **$inviteKeyId: Invite key value _(example: AB12)_**
 * Associated Route: **GET /invite-key/{inviteKeyId}**
 
