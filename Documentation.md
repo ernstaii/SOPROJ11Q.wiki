@@ -11,17 +11,16 @@ The API provides a variety of routes that support both the online Blade-based co
 * User authentication definition: **none**
 * Supported database engine: **MySQL**
 * Database setup-structure: **Laravel migrations**
-* API configuration screens language: **Blade HTML**
 
 ## Routes
 ### UserController@get
-Changes a game's status to "on-going" (game specified by id).
-* Parameters: **$id: Game ID**
-* Associated Route: **PUT /game/{id}**
+Returns information regarding a singular user (user specified by id).
+* Parameters: **$user: User object**
+* Associated Route: **GET /api/users/{user}**
 
 ### UserController@update
 Updates the location of a user (user specified by id).
-* Parameters: **$request: Request (PUT form), $user: User ID**
+* Parameters: **$request: Request (PUT form), $user: User object**
 * Associated Route: **PUT /api/users/{user}**
 
 ### UserController@store
@@ -29,4 +28,53 @@ Creates and stores a new user.
 * Parameters: **$request: Request (POST form)**
 * Associated Route: **POST /api/users**
 
-# Game
+### UserController@getInviteKey 
+Returns one of three options: 
+1. The given invite key does not exist
+2. The given invite key is already in use
+3. The given invite key is available for use
+(key specified by invite key value).
+* Parameters: **$inviteKeyId: Invite key value _(example: AB12)_**
+* Associated Route: **GET /invite-key/{inviteKeyId}**
+
+### GameController@getUsersInGame
+Returns all the users that belong to a game (game specified by id).
+* Parameters: **$gameId: Game ID**
+* Associated Route: **GET /game/{gameId}/users**
+
+### GameController@getLootInGame
+Returns all the loot that belongs to a game (game specified by id).
+* Parameters: **$gameId: Game ID**
+* Associated Route: **GET /game/{gameId}/loot**
+
+### GameController@getStatusInGame
+Returns a game's status (game specified by id).
+* Parameters: **$gameId: Game ID**
+* Associated Route: **GET /game/{gameId}/status**
+
+***
+# Configuration Screens
+## Description
+Firstly, the configuration screens allow a game leader to specify certain game details such as game duration or game area. The invite keys for a game are also generated here. After all of the game settings have been set to the game leader's prefered values, a game can be started with the click of a button. Secondly, after a game has been started, the configuration screens provide the game leader with certain game details and interactions, such as an overview of the players' last known locations and buttons for pausing, resuming and ending a game.
+
+## Details
+* Configuration screens language: **Blade HTML**
+* Supported browsers: **any**
+* User authentication method: **To be implemented**
+* User authentication definition: **To be implemented**
+
+## Routes
+### ConfigController@index
+Returns a view for creating a new game or selecting / deleting an existing game.
+* Parameters: **none**
+* Associated Route: **GET /**
+
+### ConfigController@createGame
+Sends a request to the server to create a new game. Redirects the user to the new game's configuration screen.
+* Parameters: **$request: Request (POST form)**
+* Associated Route: **POST /createGame**
+
+### ConfigController@createGame
+Sends a request to the server to remove a game (game specified by id). Redirects the user back to the index page.
+* Parameters: **$id: Game ID**
+* Associated Route: **GET /removeGame/{id}**
