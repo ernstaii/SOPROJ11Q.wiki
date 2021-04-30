@@ -2,10 +2,10 @@ Note: This file may be subject to change once setup of the DevOps environment is
 
 # Coding Guidelines
 
-- Indentations should use 4 spaces, not tabs.
+#### PHP
 - There should be 1 _empty line_ between functions.
-- Functions may only do 1 action and the neme should represent the action accurately.
-- Functions which could be hard to understand at a first glance should include comments (` /* ... */ `) above them describing their action.
+- Functions may only do 1 action and the name should represent the action accurately.
+- Functions which could be hard to understand at a first glance should include PHPDocs (` /* ... */ `) above them describing their action.
 - If necessary `.blade.php` files may contain comments (` {{-- ... --}} `) as well.
 - Do not use html commenting (` <-- ... --> `).
 - If possible use Artisan to generate files, instead of making them manually.
@@ -20,47 +20,52 @@ Note: This file may be subject to change once setup of the DevOps environment is
 - Avoid `global` and `static` variables.
 - Bool variable names should always be confirming. Correct example: `$is_avaiable`, incorrect: `$is_not_available`.
 - `const` variables have to be declared as you would any other variable, do not use `define()`.
-- Prefer condition-level `return` statements over root-level `return` statements. See example below (Pseudo-code):
-```
-public function isFileReadable(file) {
-    if(file.exists()){
-        try {
-            file.read();
-            return true;
-        }
-        catch(error) {
-            return false;
-        }
-    }
-    else return false;
-}
-```
 - Avoid `return` statements not returning any value.
 - Do not use `continue`.
 - A comma is always followed by a space.
 - Operators are always surrounded by spaces.
-- A code block is opened on the same line as it's definition.
-- A code block is ended on a separate.
+- A code block is opened on a different line from its definition.
+- A code block is ended on a separate line.
 - Lengthy conditions should jump to the next line.
 - Prefer php native functions over externally added functions. For instance prefer `rand()` over Faker's `randomNumberBetween()`.
 - If something you have started working on is incomplete. Mark it with `//TODO: <short description of what needs doing>`.
+- There should never be any TODOs on `dev` or `main`.
 - Code should never contain things such as connection strings, passwords or secrets. Use the `.env` file.
 
+#### Javascript
+- There should be 1 _empty line_ between functions.
+- Functions may only do 1 action and the name should represent the action accurately.
+- Always use `let` instead of `var`.
+- Elements within a `forEach` should be named accurately to represent the parent object.
+- Use `querySelector` instead of `getElementById` or jQuery selector.
+- Do not use functions that interrupt the flow of the webpage such as `alert`.
+- Define all DOM elements you need to use at the top of the script as `const`.
+- Even if not necessary, use `;` to end lines.
+- A code block is opened on the same line as its definition.
+- Use `async` for AJAX.
+- Only use AJAX when you need to POST a form without reloading the page.
+- There should never be any TODOs on `dev` or `main`.
+- A variable name should always describe it's value. No ambiguous names such as `let a` or `let b`. Simple variable names are only allowed when used as a counter inside of a loop.
+- Set `onClick` on buttons within the HTML instead of in your script (see `mapScript.js` if you need an example).
+
 #### Naming Conventions
+- Script files should be camelCase.
 - Class names use PascalCase.
 - Function names use camelCase.
 - Variable names use snake_case.
-- Private variable names are prepended with an underscore.
+- Model properties and relationships should use snake_case.
 - `const` Variable names use SCREAMING_SNAKE_CASE.
 - Files generated with Artisan get named automatically. Do not change these names after generation.
 - Files have different case types depending on their purpose, be consistent inside folders.
+- A comma is always followed by a space.
+- Operators are always surrounded by spaces.
 
 # GitHub Guidelines
 
 #### Branching Rules
 - For each userstory each user is allowed to make their own branch. The user branch should be directly based on dev and has the following format: `<UserstoryNr>_<User>`.
 - Aside from user branches. Hotfix branches based on dev are also allowed.
-- Main is updated once per sprint. (Every 2 weeks)
+- Main is updated once per sprint. (approximately Every 2 weeks)
 
 #### Review Rules
 - 4 reviews are required to merge from dev into main.
