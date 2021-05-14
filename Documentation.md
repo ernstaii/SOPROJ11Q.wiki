@@ -86,6 +86,11 @@ Returns a game's logo as 'image/png'. If no logo was specified, this route will 
 * Parameters: **$game: Game**
 * Associated Route: **GET /api/games/{game}/logo**
 
+### GameController@postNotification
+Allows for app-side notifications to be sent back to the server and stored in the database for a specific game. (game specified by id).
+* Parameters: **$request: StoreNotificationRequest, $game: Game**
+* Associated Route: **POST /api/games/{game}/notifications**
+
 ### GameController@updateThievesScore
 Updates the thieves team's score for a game. (game specified by id).
 * Parameters: **$game: Game, $score: int**
@@ -162,3 +167,28 @@ Sends a request to the server to store the police station's location. This route
 Sends a request to the server to broadcast a new notification (game specified by id).
 * Parameters: **$request: StoreNotificationRequest, $game: Game**
 * Associated Route: **POST /games/{game}/notifications**
+
+### GameController@storeGamePreset
+Sends a request to the server to store a new preset based on the current game. This route is not to be called manually, and is instead designed to be called via AJAX.
+* Parameters: **$request: StorePresetRequest**
+* Associated Route: **POST /presets**
+
+### GameController@getPresetLoot
+Returns all loot for a game preset. (game preset specified by id).
+* Parameters: **$preset: GamePreset**
+* Associated Route: **GET /presets/{preset}/loot**
+
+### GameController@clearExistingLoot
+Removes all loot for a game. This route is not to be called manually, and is instead designed to be called via AJAX. (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **DELETE /games/{game}/loot**
+
+### GameController@getPresetBorderMarkers
+Returns all border markers for a game preset. (game preset specified by id).
+* Parameters: **$preset: GamePreset**
+* Associated Route: **GET /presets/{preset}/border-markers**
+
+### GameController@clearExistingMarkers
+Removes all border markers for a game. This route is not to be called manually, and is instead designed to be called via AJAX. (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **DELETE /games/{game}/border-markers**
