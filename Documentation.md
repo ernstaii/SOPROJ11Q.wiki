@@ -28,6 +28,16 @@ Updates the location of a user (user specified by id).
 * Parameters: **$request: UpdateLocationRequest, $user: User**
 * Associated Route: **PUT /api/users/{user}**
 
+### UserController@catchThief
+Updates a user's status from 'playing' to 'caught'. (user specified by id).
+* Parameters: **$user: User**
+* Associated Route: **PATCH /api/users/{user}/catch**
+
+### UserController@update
+Updates the location of a user (user specified by id).
+* Parameters: **$request: UpdateLocationRequest, $user: User**
+* Associated Route: **PUT /api/users/{user}**
+
 ### InviteKeyController@get
 Returns one of three options regarding invite keys (invite key specified by invite key value): 
 1. Error message: "The given invite key is in use"
@@ -56,10 +66,40 @@ Returns all the loot that belongs to a game (game specified by id).
 * Parameters: **$game: Game**
 * Associated Route: **GET /api/games/{game}/loot**
 
+### GameController@getInviteKeys
+Returns a game's invite keys (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **GET /api/games/{game}/invite-keys**
+
 ### GameController@getBorderMarkers
 Returns a game's border markers (game specified by id).
 * Parameters: **$game: Game**
 * Associated Route: **GET /api/games/{game}/border-markers**
+
+### GameController@getNotifications
+Returns a game's sent notifications (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **GET /api/games/{game}/notifications**
+
+### GameController@getLogo
+Returns a game's logo as 'image/png'. If no logo was specified, this route will return a blank screen instead. (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **GET /api/games/{game}/logo**
+
+### GameController@updateThievesScore
+Updates the thieves team's score for a game. (game specified by id).
+* Parameters: **$game: Game, $score: int**
+* Associated Route: **PATCH /api/games/{game}/thieves-score/{score}**
+
+### GameController@updatePoliceScore
+Updates the police team's score for a game. (game specified by id).
+* Parameters: **$game: Game, $score: int**
+* Associated Route: **PATCH /api/games/{game}/police-score/{score}**
+
+### LootController@destroy
+Deletes a piece of loot from the database. (loot specified by id).
+* Parameters: **$loot: Loot**
+* Associated Route: **DELETE /api/loot/{loot}**
 
 ***
 # Configuration Screens
@@ -107,3 +147,18 @@ Sends a request to the server to store specified border markers. This route is n
 Sends a request to the server to update a game's status (game specified by id).
 * Parameters: **$request: UpdateGameStateRequest, $game: Game**
 * Associated Route: **PUT /games/{game}**
+
+### GameController@storeLoot
+Sends a request to the server to store specified loot. This route is not to be called manually, and is instead designed to be called via AJAX. (game specified by id).
+* Parameters: **$request: StoreLootRequest, $game: Game**
+* Associated Route: **POST /games/{game}/loot**
+
+### GameController@setPoliceStationLocation
+Sends a request to the server to store the police station's location. This route is not to be called manually, and is instead designed to be called via AJAX. (game specified by id).
+* Parameters: **$request: UpdatePoliceStationLocationRequest, $game: Game**
+* Associated Route: **PATCH /games/{game}/police-station**
+
+### GameController@sendNotification
+Sends a request to the server to broadcast a new notification (game specified by id).
+* Parameters: **$request: StoreNotificationRequest, $game: Game**
+* Associated Route: **POST /games/{game}/notifications**
