@@ -5,10 +5,7 @@ The API provides a variety of routes that support both the online Blade-based co
 ## Details
 * API language: **php ^7.3|^8.0 (Laravel)** 
 * API structure: **REST**
-* Supported HTTP methods: **GET, POST, PUT, DELETE**
 * Security platforms: **CSRF tokens, TLS support**
-* User authentication platform: **none**
-* User authentication definition: **none**
 * Supported database engine: **MySQL**
 * Database setup-structure: **Laravel migrations**
 
@@ -57,9 +54,14 @@ Returns all the users that belong to a game (game specified by id).
 * Associated Route: **GET /api/games/{game}/users**
 
 ### GameController@getUsersWithRole
-Returns all the users, including their roles, that belong to a game (game specified by id).
+Returns all non-disconnected, including their roles, that belong to a game (game specified by id).
 * Parameters: **$game: Game**
 * Associated Route: **GET /api/games/{game}/users-with-role**
+
+### GameController@getUsersWithRoleUnfiltered
+Returns all the users, including their roles, that belong to a game (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **GET /api/games/{game}/users-with-role-unfiltered**
 
 ### GameController@getLoot
 Returns all the loot that belongs to a game (game specified by id).
@@ -91,6 +93,11 @@ Allows for app-side notifications to be sent back to the server and stored in th
 * Parameters: **$request: StoreNotificationRequest, $game: Game**
 * Associated Route: **POST /api/games/{game}/notifications**
 
+### AppErrorController@store
+Stores supplied error in the database (for debugging purposes).
+* Parameters: **$request: StoreAppErrorRequest**
+* Associated Route: **POST /api/app-errors**
+
 ### GameController@updateThievesScore
 Updates the thieves team's score for a game. (game specified by id).
 * Parameters: **$game: Game, $score: int**
@@ -101,6 +108,11 @@ Updates the police team's score for a game. (game specified by id).
 * Parameters: **$game: Game, $score: int**
 * Associated Route: **PATCH /api/games/{game}/police-score/{score}**
 
+### LootController@updateGadget
+Reduces the amount of gadgets the specified user has of given type and uses the gadget (user and gadget specified by id).
+* Parameters: **$user: User, $gadget: Gadget**
+* Associated Route: **PATCH /api/users/{user}/gadgets/{gadget}**
+
 ### LootController@destroy
 Deletes a piece of loot from the database. (loot specified by id).
 * Parameters: **$loot: Loot**
@@ -109,13 +121,11 @@ Deletes a piece of loot from the database. (loot specified by id).
 ***
 # Configuration Screens
 ## Description
-Firstly, the configuration screens allow a game leader to specify certain game details such as game duration or game area. The invite keys for a game are also generated here. After all of the game settings have been set to the game leader's prefered values, a game can be started with the click of a button. Secondly, after a game has been started, the configuration screens provide the game leader with certain game details and interactions, such as an overview of the players' last known locations and buttons for pausing, resuming and ending a game.
+Firstly, the configuration screens allow a game leader to specify certain game details such as game duration or game area. The invite keys for a game are also generated here. After all of the game settings have been set to the game leader's preferred values, a game can be started with the click of a button. Secondly, after a game has been started, the configuration screens provide the game leader with certain game details and interactions, such as an overview of the players' last known locations and buttons for pausing, resuming and ending a game.
 
 ## Details
 * Configuration screens language: **Blade HTML**
 * Supported browsers: **any**
-* User authentication method: **To be implemented**
-* User authentication definition: **To be implemented**
 
 ## Routes
 ### GameController@index
@@ -128,30 +138,20 @@ Sends a request to the server to create a new game. Redirects the user to the ne
 * Parameters: **none**
 * Associated Route: **POST /games**
 
-### GameController@destroy
-Sends a request to the server to remove a game (game specified by id). Redirects the user back to the index page.
-* Parameters: **$game: Game**
-* Associated Route: **DELETE /games/{game}**
-
 ### GameController@show
-Returns the configuration screen for a game (game specified by id). If a game has already started, this route will redirect the user to the game's in-game configuration page instead.
+Returns the configuration screen for a game (game specified by name). If a game has already started, this route will redirect the user to the game's in-game configuration page instead.
 * Parameters: **$game: Game**
-* Associated Route: **GET /games/{game}**
-
-### InviteKeyController@generateKeys
-Sends a request to the server to generate invite keys for a game. This route is not to be called manually, and is instead designed to be called via AJAX.
-* Parameters: **$request: GenerateKeysRequest, $game: Game**
-* Associated Route: **POST /games/{game}/invite-keys**
-
-### GameController@storeMarkers
-Sends a request to the server to store specified border markers. This route is not to be called manually, and is instead designed to be called via AJAX.
-* Parameters: **$request: StoreBorderMarkerRequest, $game: Game**
-* Associated Route: **POST /games/{game}/border-markers**
+* Associated Route: **GET /games/{game_name}**
 
 ### GameController@update
 Sends a request to the server to update a game's status (game specified by id).
 * Parameters: **$request: UpdateGameStateRequest, $game: Game**
 * Associated Route: **PUT /games/{game}**
+
+### GameController@storeMarkers
+Sends a request to the server to store specified border markers. This route is not to be called manually, and is instead designed to be called via AJAX.
+* Parameters: **$request: StoreBorderMarkerRequest, $game: Game**
+* Associated Route: **POST /games/{game}/border-markers**
 
 ### GameController@storeLoot
 Sends a request to the server to store specified loot. This route is not to be called manually, and is instead designed to be called via AJAX. (game specified by id).
@@ -167,6 +167,16 @@ Sends a request to the server to store the police station's location. This route
 Sends a request to the server to broadcast a new notification (game specified by id).
 * Parameters: **$request: StoreNotificationRequest, $game: Game**
 * Associated Route: **POST /games/{game}/notifications**
+
+### GameController@checkPassword
+Checks whether or not the supplied password is equal to the game's password (game specified by id).
+* Parameters: **$game: Game**
+* Associated Route: **GET /games/{game}/password**
+
+### UserController@setSpecialRole
+Assigns supplied user the double agent role (user specified by id).
+* Parameters: **$request: UpdateSpecialRoleRequest, $user: User**
+* Associated Route: **PATCH /users/{user}/special-role**
 
 ### GameController@storeGamePreset
 Sends a request to the server to store a new preset based on the current game. This route is not to be called manually, and is instead designed to be called via AJAX.
