@@ -118,6 +118,14 @@ Deletes a piece of loot from the database. (loot specified by id).
 * Parameters: **$loot: Loot**
 * Associated Route: **DELETE /api/loot/{loot}**
 
+### GameController@getLootIcon
+Fetches the icon for loot.
+* Associated Route: **GET /images/money-bag.png**
+
+### GameController@getPoliceStationIcon
+Fetches the icon for the police station.
+* Associated Route: **GET /images/police-badge.png**
+
 ***
 # Configuration Screens
 ## Description
